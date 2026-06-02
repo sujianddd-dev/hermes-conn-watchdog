@@ -61,17 +61,14 @@ PLATFORM_CONFIG = {
 }
 
 # Proxy group for node switching (Mihomo REST API)
-MIHOMO_API = "http://127.0.0.1:9090"
-PROXY_GROUP = "🐟 漏网之鱼"
-# Allowed fallback nodes (exclude HK/SG per user preference, DIRECT removed for safety)
-FALLBACK_NODES = [
-    "JP-C10-0.1倍率",
-    "JP-C10-1.0倍率",
-    "TW-C10-0.5倍率",
-    "US-C10-0.7倍率",
-    "US-C10-1.0倍率",
-    "DE-C10-1.0倍率",
-]
+MIHOMO_API = os.environ.get("WATCHDOG_MIHOMO_API", "http://127.0.0.1:9090")
+PROXY_GROUP = os.environ.get("WATCHDOG_PROXY_GROUP", "Proxy")  # 你的代理组名
+# 备选节点 — 替换为你自己的节点名，看门狗按顺序尝试
+FALLBACK_NODES_RAW = os.environ.get("WATCHDOG_FALLBACK_NODES", "")
+if FALLBACK_NODES_RAW:
+    FALLBACK_NODES = [n.strip() for n in FALLBACK_NODES_RAW.split(",") if n.strip()]
+else:
+    FALLBACK_NODES = []  # 默认空，请自行填入
 
 # Global limits
 MAX_TOTAL_RESTARTS_PER_HOUR = 5
