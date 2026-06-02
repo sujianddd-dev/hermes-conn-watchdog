@@ -404,9 +404,8 @@ def _main():
                 print(f"🔄 {plat}({state_}), 尝试切换节点...")
                 ok, new_node = try_fallback_nodes()
                 if ok:
-                    msg = f"🔄 节点切换: {new_node} ({plat} {state_})"
-                    print(msg)
-                    notify(msg)
+                    # Node switch success → silent (normal operation)
+                    print(f"🔄 节点切换: {new_node} ({plat} {state_})")
                     record_platform_event(state, plat, f"node-switch-ok:{new_node}")
                 else:
                     msg = f"🔴 节点全失败, {plat}({state_}) 需人工介入"
